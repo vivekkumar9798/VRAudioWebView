@@ -27,7 +27,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 
 class DetailActivity : AppCompatActivity() {
-
     private val playback = PreviewPlayback(this)
     private val types = VisualizerType.entries
 
@@ -115,7 +114,6 @@ class DetailActivity : AppCompatActivity() {
         updateStatus(animate = false)
     }
 
-    /** Swaps in the visualizer at [newIndex]; [direction] -1/1 slides it in from the left/right. */
     private fun show(newIndex: Int, keepPalette: Boolean, direction: Int) {
         index = newIndex
         if (!keepPalette) paletteIndex = Palettes.defaultIndexFor(index)
@@ -186,7 +184,6 @@ class DetailActivity : AppCompatActivity() {
         updateStatus(animate = true)
     }
 
-    /** Play button and the Preview/Live pill follow whether real audio is playing. */
     private fun updateStatus(animate: Boolean) {
         val live = sessionId != null
         playButton.setText(if (live) R.string.action_pause else R.string.action_play)
@@ -242,7 +239,6 @@ class DetailActivity : AppCompatActivity() {
         }
     }
 
-    /** Pushes every control on screen into the current visualizer. */
     private fun applyControls() {
         val v = visualizer ?: return
         v.speed = speedSlider.value

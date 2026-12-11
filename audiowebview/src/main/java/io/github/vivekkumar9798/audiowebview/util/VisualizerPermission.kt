@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 
 object VisualizerPermission {
-
     const val PERMISSION: String = Manifest.permission.RECORD_AUDIO
 
     @JvmStatic

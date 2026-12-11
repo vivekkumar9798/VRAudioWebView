@@ -22,13 +22,10 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
-
-    /** Shared paint; configure it with [fill] or [stroke] before each use. */
     protected val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     protected val frame = AudioFrame()
 
-    /** The attached audiofx Visualizer, or null before [setPlayer] / after [release]. */
     var visualizer: Visualizer? = null
         private set
 
@@ -45,11 +42,9 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     private var previewClock = 0f
     private var synthetic: SyntheticAudio? = null
 
-    /** Seconds since the previous drawn frame. */
     protected var frameDelta = 0f
         private set
 
-    /** Main color. */
     @ColorInt
     var color: Int = Color.BLUE
         set(value) {
@@ -57,7 +52,6 @@ abstract class BaseVisualizer @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Second color for gradients and accents. Defaults to [color]. */
     @ColorInt
     var secondaryColor: Int = Color.BLUE
         set(value) {
@@ -65,31 +59,24 @@ abstract class BaseVisualizer @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Number of bars, dots or points. 0 keeps each visualizer's own default. */
     var barCount: Int = 0
         set(value) {
             field = if (value <= 0) 0 else value.coerceIn(4, 256)
             invalidate()
         }
 
-    /** Stroke width in pixels for line based visualizers. */
     var lineWidth: Float = 0f
         set(value) {
             field = value
             invalidate()
         }
 
-    /**
-     * Animation speed multiplier, 0.1..5. 1 is normal, 0.5 is half speed, 2 is double.
-     * Scales motion, rotation, particles, scrolling and how fast values rise and fall.
-     */
     var speed: Float = 1f
         set(value) {
             field = value.coerceIn(MIN_SPEED, MAX_SPEED)
             invalidate()
         }
 
-    /** Input gain, 0.1..5. Raise it so quiet audio still moves the visualizer. Default 1. */
     var sensitivity: Float = 1f
         set(value) {
             field = value.coerceIn(0.1f, 5f)
@@ -97,7 +84,6 @@ abstract class BaseVisualizer @JvmOverloads constructor(
             invalidate()
         }
 
-    /** How softly values rise and fall, 0..1. 0 is snappy, 1 is very smooth. Default 0.5. */
     var smoothing: Float = 0.5f
         set(value) {
             field = value.coerceIn(0f, 1f)
@@ -105,28 +91,23 @@ abstract class BaseVisualizer @JvmOverloads constructor(
             invalidate()
         }
 
-    /** Draws left-right mirrored. */
     var mirrored: Boolean = false
         set(value) {
             field = value
             invalidate()
         }
 
-    /** Draws upside down. */
     var flipped: Boolean = false
         set(value) {
             field = value
             invalidate()
         }
 
-    /** True between [pause] and [resume]. */
     var isPaused: Boolean = false
         private set
 
-    /** True while attached to an audio session through [setPlayer]. */
     val isListening: Boolean get() = attachedSession != null
 
-    /** Current smoothed loudness, 0..1. */
     val level: Float get() = frame.level
 
     private var beatListener: OnBeatListener? = null
@@ -148,19 +129,16 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         levelListener = listener
     }
 
-    /** Sets [color] and [secondaryColor] together. */
     @JvmOverloads
     fun setColors(@ColorInt main: Int, @ColorInt accent: Int = main) {
         color = main
         secondaryColor = accent
     }
 
-    /** Freezes the drawing on the current frame. Audio keeps playing; the view stays attached. */
     fun pause() {
         isPaused = true
     }
 
-    /** Continues after [pause]. */
     fun resume() {
         if (!isPaused) return
         isPaused = false
@@ -168,7 +146,6 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         invalidate()
     }
 
-    /** Animated visualizers redraw every frame while attached instead of only on new audio. */
     protected open val animated: Boolean get() = false
 
     private val listener = object : SharedVisualizer.Listener {
@@ -209,20 +186,12 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     )
     fun setPlayer(mediaPlayer: MediaPlayer) = setPlayer(mediaPlayer.audioSessionId)
 
-    /**
-     * Starts listening to [audioSessionId]. Calling it again replaces the previous session.
-     * Several views can watch the same session at once.
-     *
-     * @return true when the Visualizer was attached, false if the platform refused it
-     * (missing permission, invalid session, or the effect is busy).
-     */
     fun setPlayer(audioSessionId: Int): Boolean {
         release()
         requestedSession = audioSessionId
         return attachInternal()
     }
 
-    /** Detaches from the audio session and clears the drawing. Safe to call more than once. */
     fun release() {
         requestedSession = null
         previewing = false
@@ -230,11 +199,6 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         detachInternal()
     }
 
-    /**
-     * Shows what this visualizer looks like without real audio: it animates on generated
-     * sound for [durationSeconds], then holds the last frame. Needs no permission.
-     * Ignored while attached to a player; [setPlayer] and [release] end it.
-     */
     @JvmOverloads
     fun startPreview(durationSeconds: Float = 1.6f) {
         if (requestedSession != null) return
@@ -246,14 +210,12 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         invalidate()
     }
 
-    /** Ends a preview started with [startPreview] and clears the drawing. */
     fun stopPreview() {
         if (!previewing) return
         previewing = false
         detachInternal()
     }
 
-    /** True while a preview (animating or held) is shown. */
     val isPreviewing: Boolean get() = previewing
 
     override fun onAttachedToWindow() {
@@ -338,26 +300,18 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         onAudioUpdate(frame)
     }
 
-    /** Draws one frame. Only called once audio data has arrived. */
     protected abstract fun onDrawFrame(canvas: Canvas, frame: AudioFrame)
 
-    /** Called for every new waveform capture, for visualizers that keep a history. */
     protected open fun onAudioUpdate(frame: AudioFrame) = Unit
 
-    /** Called on the first drawn frame after a beat. */
     protected open fun onBeat(frame: AudioFrame) = Unit
 
-    /** Called when the view detaches from audio; clear any history here. */
     protected open fun onReset() = Unit
-
-    // ---- drawing helpers ----
 
     protected fun dp(value: Float): Float = value * resources.displayMetrics.density
 
-    /** Count to use: [barCount] if set, else [default]. */
     protected fun bars(default: Int): Int = if (barCount > 0) barCount else default
 
-    /** Spectrum resampled to [count] values (buffer is reused, do not keep it). */
     protected fun bandValues(count: Int): FloatArray {
         if (bandBuffer.size != count) bandBuffer = FloatArray(count)
         return frame.sampleBands(bandBuffer)
@@ -368,7 +322,6 @@ abstract class BaseVisualizer @JvmOverloads constructor(
         return frame.samplePeaks(peakBuffer)
     }
 
-    /** Color between [color] (0) and [secondaryColor] (1). */
     @ColorInt
     protected fun blend(fraction: Float): Int =
         ColorUtils.blendARGB(color, secondaryColor, fraction.coerceIn(0f, 1f))

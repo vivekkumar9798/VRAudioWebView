@@ -5,11 +5,9 @@ import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 
 object Motion {
-
     const val SHORT = 180L
     const val MEDIUM = 280L
 
-    /** Quick press-style bounce, for buttons and swatches. */
     fun pop(view: View) {
         view.animate().cancel()
         view.scaleX = 0.8f
@@ -26,7 +24,6 @@ object Motion {
         view.animate().alpha(alpha).setDuration(MEDIUM).setInterpolator(DecelerateInterpolator()).start()
     }
 
-    /** Slides [view] up from below its resting place and fades it in. */
     fun slideUpIn(view: View) {
         view.animate().cancel()
         if (view.visibility != View.VISIBLE) {
@@ -42,7 +39,6 @@ object Motion {
             .start()
     }
 
-    /** Opposite of [slideUpIn]; leaves the view INVISIBLE. */
     fun slideDownOut(view: View) {
         if (view.visibility != View.VISIBLE) return
         view.animate().cancel()
@@ -54,7 +50,6 @@ object Motion {
             .start()
     }
 
-    /** Fades [view] out, runs [change], then fades it back in. For text that changes content. */
     fun crossfade(view: View, change: () -> Unit) {
         view.animate().cancel()
         view.animate().alpha(0f).setDuration(SHORT / 2).withEndAction {

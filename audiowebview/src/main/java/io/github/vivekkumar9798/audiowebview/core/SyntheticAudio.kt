@@ -5,11 +5,9 @@ import kotlin.math.exp
 import kotlin.math.sin
 
 internal class SyntheticAudio {
-
     val waveform = ByteArray(SIZE)
     val fft = ByteArray(SIZE)
 
-    /** Fills [waveform] and [fft] for time [t] in seconds. Beats every half second. */
     fun generate(t: Float) {
         val kick = exp(-((t % BEAT) / BEAT) * 6f)
         val amp = 0.45f + 0.35f * kick

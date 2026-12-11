@@ -8,7 +8,6 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 class DemoTonePlayer {
-
     private val bufferSize = AudioTrack.getMinBufferSize(
         SAMPLE_RATE,
         AudioFormat.CHANNEL_OUT_MONO,
@@ -70,12 +69,9 @@ class DemoTonePlayer {
             val kick = note % 2 == 0
             for (i in 0 until noteSamples) {
                 val t = i.toDouble() / SAMPLE_RATE
-                // Melody: quick attack, slow decay so the bars visibly pulse per note.
                 val env = (i.toDouble() / 400).coerceAtMost(1.0) * (1.0 - i.toDouble() / noteSamples)
                 var s = (sin(2 * PI * freq * t) + 0.4 * sin(2 * PI * freq * 2 * t) + 0.2 * sin(2 * PI * freq * 3 * t)) * env * 0.35
-                // Kick drum on every other note, so beat-driven visualizers fire.
                 if (kick && t < 0.18) s += sin(2 * PI * (55 + 90 * (1 - t / 0.18)) * t) * (1 - t / 0.18) * 0.6
-                // Short hi-hat noise on the off-beat for the high bands.
                 val hat = t - 0.15
                 if (hat in 0.0..0.04) s += (Random.nextDouble() * 2 - 1) * (1 - hat / 0.04) * 0.12
                 buffer[i] = (s.coerceIn(-1.0, 1.0) * Short.MAX_VALUE * 0.9).toInt().toShort()

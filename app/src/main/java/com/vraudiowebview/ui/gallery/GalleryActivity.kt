@@ -23,7 +23,6 @@ import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 import io.github.vivekkumar9798.audiowebview.visualizer.bar.EqualizerVisualizer
 
 class GalleryActivity : AppCompatActivity() {
-
     private val playback = PreviewPlayback(this)
     private val adapter = VisualizerAdapter(onPlayClick = ::togglePlay, onOpen = ::openDetail)
 
@@ -88,7 +87,6 @@ class GalleryActivity : AppCompatActivity() {
         }
     }
 
-    /** Centers the selected chip so it is never cut off at the screen edge. */
     private fun scrollChipIntoView(chip: Chip) {
         val scroller = findViewById<HorizontalScrollView>(R.id.chipScroll)
         val target = chip.left + chip.width / 2 - scroller.width / 2

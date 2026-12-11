@@ -12,7 +12,6 @@ class LineVisualizer @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : BaseVisualizer(context, attrs, defStyleAttr) {
-
     private var points = FloatArray(0)
     private var strokeFactor = STROKE_UNIT
 
@@ -25,7 +24,6 @@ class LineVisualizer @JvmOverloads constructor(
         }
     }
 
-    /** Line thickness on a 1..10 scale, relative to the view height. */
     fun setStrokeWidth(strokeWidth: Int) {
         strokeFactor = strokeWidth.coerceIn(1, 10) * STROKE_UNIT
         invalidate()

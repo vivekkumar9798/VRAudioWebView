@@ -154,7 +154,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Palette swatches are added in code and laid out by this Flow. -->
             <androidx.constraintlayout.helper.widget.Flow
                 android:id="@+id/swatchFlow"
                 android:layout_width="0dp"

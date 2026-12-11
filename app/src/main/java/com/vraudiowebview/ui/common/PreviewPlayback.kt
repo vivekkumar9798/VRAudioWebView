@@ -8,7 +8,6 @@ import com.vraudiowebview.audio.DemoTonePlayer
 import io.github.vivekkumar9798.audiowebview.util.VisualizerPermission
 
 class PreviewPlayback(private val activity: ComponentActivity) {
-
     private var player: DemoTonePlayer? = null
     private var pending: ((Int) -> Unit)? = null
 
@@ -26,7 +25,6 @@ class PreviewPlayback(private val activity: ComponentActivity) {
 
     val isPlaying: Boolean get() = player?.isPlaying == true
 
-    /** Starts the music, asking for the permission first if needed, then calls [onReady] with the session id. */
     fun play(onReady: (audioSessionId: Int) -> Unit) {
         if (VisualizerPermission.isGranted(activity)) {
             startNow(onReady)

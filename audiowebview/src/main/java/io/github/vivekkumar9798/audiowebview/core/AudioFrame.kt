@@ -9,21 +9,16 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 class AudioFrame internal constructor() {
-
-    /** Time-domain samples in -1..1. Empty until the first capture. */
     var waveform: FloatArray = FloatArray(0)
         private set
 
-    /** Smoothed spectrum, [BAND_COUNT] log-spaced bands in 0..1, low frequencies first. */
     val bands = FloatArray(BAND_COUNT)
 
-    /** Slowly falling maximum of each band, 0..1. */
     val peaks = FloatArray(BAND_COUNT)
 
     private val target = FloatArray(BAND_COUNT)
     private var edges = IntArray(0)
 
-    /** Smoothed loudness, 0..1. */
     var level = 0f
         private set
     private var targetLevel = 0f
@@ -35,42 +30,33 @@ class AudioFrame internal constructor() {
     var treble = 0f
         private set
 
-    /** Increases by one on every detected beat. */
     var beatCount = 0
         private set
 
-    /** Seconds since the visualizer was attached. */
     var time = 0f
         private set
     private var lastBeatTime = -10f
     private var bassAverage = 0f
 
-    /** Input gain applied to every capture. Set by the owning visualizer. */
     internal var gain = 1f
 
-    /** 0 = snappy, 1 = very smooth. Set by the owning visualizer. */
     internal var smoothing = 0.5f
 
-    /** True once any capture has arrived. */
     var hasData = false
         private set
 
-    /** Seconds since the last beat. */
     fun sinceBeat(): Float = time - lastBeatTime
 
-    /** Spectrum value at [fraction] (0 = lowest band, 1 = highest), interpolated. */
     fun band(fraction: Float): Float = interpolate(bands, fraction)
 
     fun peak(fraction: Float): Float = interpolate(peaks, fraction)
 
-    /** Waveform sample at [fraction] of the capture, or 0 before data arrives. */
     fun wave(fraction: Float): Float {
         val w = waveform
         if (w.isEmpty()) return 0f
         return w[(fraction.coerceIn(0f, 1f) * (w.size - 1)).toInt()]
     }
 
-    /** Fills [out] with the spectrum resampled to out.size bars and returns it. */
     fun sampleBands(out: FloatArray): FloatArray {
         for (i in out.indices) out[i] = band((i + 0.5f) / out.size)
         return out
@@ -163,7 +149,6 @@ class AudioFrame internal constructor() {
         return values[i] * (1 - t) + values[i + 1] * t
     }
 
-    /** Log-spaced bin edges up to about half the capture's bandwidth, at least one bin per band. */
     private fun buildEdges(bins: Int): IntArray {
         val maxBin = (bins / 2).coerceAtLeast(BAND_COUNT + 1)
         val e = IntArray(BAND_COUNT + 1)

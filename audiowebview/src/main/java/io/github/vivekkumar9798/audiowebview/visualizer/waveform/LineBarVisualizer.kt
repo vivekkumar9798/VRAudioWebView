@@ -14,10 +14,8 @@ class LineBarVisualizer @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
 ) : BaseVisualizer(context, attrs, defStyleAttr) {
-
     private var gap = DEFAULT_GAP
 
-    /** Number of bars, clamped to 10..256. Default 50. */
     var density: Float = DEFAULT_DENSITY
         set(value) {
             field = value.coerceIn(MIN_DENSITY, MAX_DENSITY)

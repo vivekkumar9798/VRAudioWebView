@@ -22,7 +22,6 @@ class VisualizerAdapter(
     private val onPlayClick: (VisualizerType) -> Unit,
     private val onOpen: (VisualizerType, View) -> Unit,
 ) : RecyclerView.Adapter<VisualizerAdapter.Holder>() {
-
     private var items: List<VisualizerType> = VisualizerType.entries
 
     var playing: VisualizerType? = null
@@ -45,7 +44,6 @@ class VisualizerAdapter(
 
     override fun getItemCount() = items.size
 
-    // One view type per visualizer, so each holder keeps its own visualizer view.
     override fun getItemViewType(position: Int) = items[position].ordinal
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {

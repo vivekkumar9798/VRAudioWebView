@@ -3,7 +3,6 @@ package io.github.vivekkumar9798.audiowebview.core
 import android.media.audiofx.Visualizer
 
 internal object SharedVisualizer {
-
     interface Listener {
         fun onWaveform(bytes: ByteArray)
         fun onFft(bytes: ByteArray)
@@ -15,7 +14,6 @@ internal object SharedVisualizer {
 
     private val sessions = HashMap<Int, Entry>()
 
-    /** Registers [listener] on [audioSessionId]. Throws if the platform refuses the Visualizer. */
     fun attach(audioSessionId: Int, listener: Listener): Visualizer {
         val entry = sessions.getOrPut(audioSessionId) { Entry(create(audioSessionId)) }
         entry.listeners += listener

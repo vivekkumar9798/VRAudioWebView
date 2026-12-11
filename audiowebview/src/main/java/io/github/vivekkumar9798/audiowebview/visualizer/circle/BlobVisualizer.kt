@@ -3,7 +3,7 @@ package io.github.vivekkumar9798.audiowebview.visualizer.circle
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 import kotlin.math.PI
@@ -14,7 +14,7 @@ class BlobVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     private val path = Path()
     override val animated: Boolean get() = true
 

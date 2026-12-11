@@ -1,6 +1,6 @@
 package com.vraudiowebview.ui.common
 
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 
 object Palettes {
     val all: List<Pair<Int, Int>> = listOf(
@@ -14,7 +14,7 @@ object Palettes {
 
     fun defaultIndexFor(ordinal: Int): Int = ordinal % (all.size - 1)
 
-    fun apply(visualizer: BaseVisualizer, index: Int) {
+    fun apply(visualizer: AudioVisualizerView, index: Int) {
         val (main, accent) = all[index]
         visualizer.color = main
         visualizer.secondaryColor = accent

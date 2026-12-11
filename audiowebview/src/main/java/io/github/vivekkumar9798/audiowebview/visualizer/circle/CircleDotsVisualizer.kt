@@ -3,7 +3,7 @@ package io.github.vivekkumar9798.audiowebview.visualizer.circle
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.PI
 import kotlin.math.cos
@@ -13,7 +13,7 @@ class CircleDotsVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     override fun onDrawFrame(canvas: Canvas, frame: AudioFrame) {
         val n = bars(36)
         val maxR = minSide / 2 - dp(6f)

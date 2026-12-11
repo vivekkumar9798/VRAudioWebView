@@ -3,7 +3,7 @@ package io.github.vivekkumar9798.audiowebview.visualizer.particle
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.sin
 import kotlin.random.Random
@@ -12,7 +12,7 @@ class BubbleVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     private class B(var x: Float, var y: Float, val r: Float, val speed: Float, val phase: Float, val c: Float)
 
     private val bubbles = ArrayList<B>()

@@ -1,8 +1,8 @@
 package io.github.vivekkumar9798.audiowebview.catalog
 
 object VisualizerDescriptions {
-    const val LINE = "Continuous waveform line."
-    const val LINE_BAR = "Vertical bars mirrored around the horizontal center line."
+    const val WAVE_LINE = "Waveform drawn as one bright line over a soft glow."
+    const val WAVE_BARS = "Rounded bars that follow the loudness of the waveform, mirrored around the center."
     const val DOT_WAVE = "Waveform drawn as dots that grow with loudness."
     const val FILLED_WAVE = "Waveform drawn as a filled area with an outline."
     const val LAYERED_WAVE = "Three waveform lines layered with different scales and colors."

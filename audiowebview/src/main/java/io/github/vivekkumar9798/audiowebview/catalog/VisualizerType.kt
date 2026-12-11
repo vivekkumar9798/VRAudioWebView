@@ -1,9 +1,9 @@
 package io.github.vivekkumar9798.audiowebview.catalog
 
 import android.content.Context
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
-import io.github.vivekkumar9798.audiowebview.visualizer.waveform.LineVisualizer
-import io.github.vivekkumar9798.audiowebview.visualizer.waveform.LineBarVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
+import io.github.vivekkumar9798.audiowebview.visualizer.waveform.WaveLineVisualizer
+import io.github.vivekkumar9798.audiowebview.visualizer.waveform.WaveBarsVisualizer
 import io.github.vivekkumar9798.audiowebview.visualizer.waveform.DotWaveVisualizer
 import io.github.vivekkumar9798.audiowebview.visualizer.waveform.FilledWaveVisualizer
 import io.github.vivekkumar9798.audiowebview.visualizer.waveform.LayeredWaveVisualizer
@@ -63,21 +63,21 @@ enum class VisualizerType(
     val description: String,
     val category: Category,
     val usesBarCount: Boolean,
-    private val factory: (Context) -> BaseVisualizer,
+    private val factory: (Context) -> AudioVisualizerView,
 ) {
-    LINE(
-        "Line",
-        VisualizerDescriptions.LINE,
+    WAVE_LINE(
+        "Wave Line",
+        VisualizerDescriptions.WAVE_LINE,
         Category.WAVEFORM,
         false,
-        { LineVisualizer(it) },
+        { WaveLineVisualizer(it) },
     ),
-    LINE_BAR(
-        "Line Bar",
-        VisualizerDescriptions.LINE_BAR,
+    WAVE_BARS(
+        "Wave Bars",
+        VisualizerDescriptions.WAVE_BARS,
         Category.WAVEFORM,
-        false,
-        { LineBarVisualizer(it) },
+        true,
+        { WaveBarsVisualizer(it) },
     ),
     DOT_WAVE(
         "Dot Wave",
@@ -452,7 +452,7 @@ enum class VisualizerType(
     ),
     ;
 
-    fun create(context: Context): BaseVisualizer = factory(context)
+    fun create(context: Context): AudioVisualizerView = factory(context)
 
     enum class Category(val displayName: String) {
         WAVEFORM("Waveform"),

@@ -3,14 +3,14 @@ package io.github.vivekkumar9798.audiowebview.visualizer.bar
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
 class MirrorBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     override fun onDrawFrame(canvas: Canvas, frame: AudioFrame) {
         val half = bars(32) / 2
         val gap = dp(2f)

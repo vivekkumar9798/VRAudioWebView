@@ -3,7 +3,7 @@ package io.github.vivekkumar9798.audiowebview.visualizer.particle
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.random.Random
 
@@ -11,7 +11,7 @@ class FountainVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     private class P(var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float, val c: Float)
 
     private val particles = ArrayList<P>()

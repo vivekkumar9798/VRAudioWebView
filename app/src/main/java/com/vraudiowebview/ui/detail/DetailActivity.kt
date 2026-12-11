@@ -23,7 +23,7 @@ import com.vraudiowebview.ui.common.Motion
 import com.vraudiowebview.ui.common.Palettes
 import com.vraudiowebview.ui.common.PreviewPlayback
 import com.vraudiowebview.ui.common.addFilling
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 
 class DetailActivity : AppCompatActivity() {
@@ -52,7 +52,7 @@ class DetailActivity : AppCompatActivity() {
 
     private var index = 0
     private var paletteIndex = 0
-    private var visualizer: BaseVisualizer? = null
+    private var visualizer: AudioVisualizerView? = null
     private var sessionId: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {

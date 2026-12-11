@@ -3,7 +3,7 @@ package io.github.vivekkumar9798.audiowebview.visualizer.meter
 import android.content.Context
 import android.graphics.Canvas
 import android.util.AttributeSet
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Paint
 import io.github.vivekkumar9798.audiowebview.R
@@ -12,7 +12,7 @@ class BandMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : BaseVisualizer(context, attrs, defStyleAttr) {
+) : AudioVisualizerView(context, attrs, defStyleAttr) {
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labels = arrayOf(
         context.getString(R.string.avw_bass),

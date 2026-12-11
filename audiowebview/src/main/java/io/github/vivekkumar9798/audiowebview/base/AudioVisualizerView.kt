@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.media.MediaPlayer
 import android.media.audiofx.Visualizer
 import android.util.AttributeSet
 import android.util.Log
@@ -18,7 +17,7 @@ import io.github.vivekkumar9798.audiowebview.core.SyntheticAudio
 import io.github.vivekkumar9798.audiowebview.util.VisualizerPermission
 import kotlin.math.min
 
-abstract class BaseVisualizer @JvmOverloads constructor(
+abstract class AudioVisualizerView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
@@ -115,11 +114,11 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     private var levelListener: OnLevelChangeListener? = null
 
     fun interface OnBeatListener {
-        fun onBeat(visualizer: BaseVisualizer)
+        fun onBeat(visualizer: AudioVisualizerView)
     }
 
     fun interface OnLevelChangeListener {
-        fun onLevelChanged(visualizer: BaseVisualizer, level: Float)
+        fun onLevelChanged(visualizer: AudioVisualizerView, level: Float)
     }
 
     fun setOnBeatListener(listener: OnBeatListener?) {
@@ -165,27 +164,22 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     }
 
     init {
-        val a = context.obtainStyledAttributes(attrs, R.styleable.BaseVisualizer, defStyleAttr, 0)
+        val a = context.obtainStyledAttributes(attrs, R.styleable.AudioVisualizerView, defStyleAttr, 0)
         try {
-            color = a.getColor(R.styleable.BaseVisualizer_avw_color, Color.BLUE)
-            secondaryColor = a.getColor(R.styleable.BaseVisualizer_avw_secondaryColor, color)
-            barCount = a.getInt(R.styleable.BaseVisualizer_avw_barCount, 0)
-            lineWidth = a.getDimension(R.styleable.BaseVisualizer_avw_lineWidth, dp(2f))
-            speed = a.getFloat(R.styleable.BaseVisualizer_avw_speed, 1f)
-            sensitivity = a.getFloat(R.styleable.BaseVisualizer_avw_sensitivity, 1f)
-            smoothing = a.getFloat(R.styleable.BaseVisualizer_avw_smoothing, 0.5f)
-            mirrored = a.getBoolean(R.styleable.BaseVisualizer_avw_mirrored, false)
-            flipped = a.getBoolean(R.styleable.BaseVisualizer_avw_flipped, false)
+            color = a.getColor(R.styleable.AudioVisualizerView_avw_color, Color.BLUE)
+            secondaryColor = a.getColor(R.styleable.AudioVisualizerView_avw_secondaryColor, color)
+            barCount = a.getInt(R.styleable.AudioVisualizerView_avw_barCount, 0)
+            lineWidth = a.getDimension(R.styleable.AudioVisualizerView_avw_lineWidth, dp(2f))
+            speed = a.getFloat(R.styleable.AudioVisualizerView_avw_speed, 1f)
+            sensitivity = a.getFloat(R.styleable.AudioVisualizerView_avw_sensitivity, 1f)
+            smoothing = a.getFloat(R.styleable.AudioVisualizerView_avw_smoothing, 0.5f)
+            mirrored = a.getBoolean(R.styleable.AudioVisualizerView_avw_mirrored, false)
+            flipped = a.getBoolean(R.styleable.AudioVisualizerView_avw_flipped, false)
         } finally {
             a.recycle()
         }
     }
 
-    @Deprecated(
-        "Use setPlayer(audioSessionId) instead",
-        ReplaceWith("setPlayer(mediaPlayer.audioSessionId)"),
-    )
-    fun setPlayer(mediaPlayer: MediaPlayer) = setPlayer(mediaPlayer.audioSessionId)
 
     fun setPlayer(audioSessionId: Int): Boolean {
         release()

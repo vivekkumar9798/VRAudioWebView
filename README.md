@@ -292,8 +292,8 @@ Every class lives in `io.github.vivekkumar9798.audiowebview.visualizer.<family>`
 
 | # | Name | Class | Looks like |
 |---|---|---|---|
-| 1 | **Line** | `LineVisualizer` | Continuous waveform line. |
-| 2 | **Line Bar** | `LineBarVisualizer` | Vertical bars mirrored around the horizontal center line. |
+| 1 | **Wave Line** | `WaveLineVisualizer` | Waveform drawn as one bright line over a soft glow. |
+| 2 | **Wave Bars** | `WaveBarsVisualizer` | Rounded bars that follow the loudness of the waveform, mirrored around the center. |
 | 3 | **Dot Wave** | `DotWaveVisualizer` | Waveform drawn as dots that grow with loudness. |
 | 4 | **Filled Wave** | `FilledWaveVisualizer` | Waveform drawn as a filled area with an outline. |
 | 5 | **Layered Wave** | `LayeredWaveVisualizer` | Three waveform lines layered with different scales and colors. |
@@ -413,7 +413,7 @@ It plays generated music, so it needs no audio files.
 
 ```
 audiowebview/                          library module
-  base/        BaseVisualizer          attach, preview, controls, drawing helpers
+  base/        AudioVisualizerView          attach, preview, controls, drawing helpers
   core/        AudioFrame              waveform, 64-band spectrum, level, beats
                SharedVisualizer        one audiofx Visualizer per audio session
                SyntheticAudio          generated audio for previews

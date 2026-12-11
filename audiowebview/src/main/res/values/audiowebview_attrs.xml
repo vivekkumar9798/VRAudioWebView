@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <declare-styleable name="BaseVisualizer">
+    <declare-styleable name="AudioVisualizerView">
         <attr name="avw_color" format="color" />
         <attr name="avw_secondaryColor" format="color" />
         <attr name="avw_barCount" format="integer" />
@@ -10,13 +10,5 @@
         <attr name="avw_smoothing" format="float" />
         <attr name="avw_mirrored" format="boolean" />
         <attr name="avw_flipped" format="boolean" />
-    </declare-styleable>
-
-    <declare-styleable name="LineBarVisualizer">
-        <attr name="avw_density" format="float" />
-    </declare-styleable>
-
-    <declare-styleable name="LineVisualizer">
-        <attr name="avw_strokeWidth" format="integer" />
     </declare-styleable>
 </resources>

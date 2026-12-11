@@ -15,7 +15,7 @@ import com.vraudiowebview.R
 import com.vraudiowebview.ui.common.Motion
 import com.vraudiowebview.ui.common.Palettes
 import com.vraudiowebview.ui.common.addFilling
-import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
+import io.github.vivekkumar9798.audiowebview.base.AudioVisualizerView
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 
 class VisualizerAdapter(
@@ -74,7 +74,7 @@ class VisualizerAdapter(
     inner class Holder(
         view: View,
         private val type: VisualizerType,
-        private val visualizer: BaseVisualizer,
+        private val visualizer: AudioVisualizerView,
     ) : RecyclerView.ViewHolder(view) {
         private val card = view as MaterialCardView
         private val playButton: MaterialButton = view.findViewById(R.id.playButton)

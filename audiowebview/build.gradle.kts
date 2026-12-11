@@ -46,7 +46,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.vivekkumar9798"
             artifactId = "VRAudioWebView"
-            version = System.getenv("VERSION") ?: "1.0.0"
+            version = System.getenv("VERSION") ?: "1.0.1"
             afterEvaluate {
                 from(components["release"])
             }

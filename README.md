@@ -131,7 +131,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.vivekkumar9798:VRAudioWebView:1.0.0")
+    implementation("com.github.vivekkumar9798:VRAudioWebView:1.0.1")
 }
 ```
 

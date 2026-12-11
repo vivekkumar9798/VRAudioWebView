@@ -430,14 +430,9 @@ app/                                   sample gallery
 
 </details>
 
-## 🙏 Credits
-
-`BaseVisualizer`, `LineVisualizer` and `LineBarVisualizer` are based on Gautam Chibde's
-Apache-2.0 audio visualizer. See [THIRD_PARTY_NOTICES.md](audiowebview/THIRD_PARTY_NOTICES.md).
-
 ## 📄 License
 
-MIT, see [LICENSE](LICENSE). Parts noted above are Apache-2.0.
+MIT, see [LICENSE](LICENSE).
 
 <div align="center">
 <br/>

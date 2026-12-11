@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Horizontal LED level meter: green, then amber, then red. */
 class LevelMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

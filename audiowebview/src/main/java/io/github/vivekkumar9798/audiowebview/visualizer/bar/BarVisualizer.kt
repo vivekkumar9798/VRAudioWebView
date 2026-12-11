@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Classic spectrum bars rising from the bottom. */
 class BarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

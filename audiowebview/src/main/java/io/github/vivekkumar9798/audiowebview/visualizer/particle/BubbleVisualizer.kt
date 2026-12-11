@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Bubbles rise from the bottom, bigger on bass. */
 class BubbleVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

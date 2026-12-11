@@ -10,7 +10,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Waveform mirrored into eight rotating wedges. */
 class KaleidoscopeVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

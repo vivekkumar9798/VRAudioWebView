@@ -26,7 +26,6 @@ import com.vraudiowebview.ui.common.addFilling
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 
-/** One visualizer full size, with play/pause, previous/next, palette, speed and bar count. */
 class DetailActivity : AppCompatActivity() {
 
     private val playback = PreviewPlayback(this)

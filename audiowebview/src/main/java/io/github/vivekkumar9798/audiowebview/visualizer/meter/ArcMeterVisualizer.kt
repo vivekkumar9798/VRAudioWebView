@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Paint
 import android.graphics.RectF
 
-/** Gauge arc that fills with loudness, with the percentage in the middle. */
 class ArcMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

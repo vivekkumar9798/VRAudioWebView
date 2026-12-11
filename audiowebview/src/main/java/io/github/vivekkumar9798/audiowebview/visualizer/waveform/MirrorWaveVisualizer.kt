@@ -9,7 +9,6 @@ import android.graphics.Path
 import kotlin.math.abs
 import kotlin.math.max
 
-/** Amplitude envelope mirrored above and below the center line. */
 class MirrorWaveVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

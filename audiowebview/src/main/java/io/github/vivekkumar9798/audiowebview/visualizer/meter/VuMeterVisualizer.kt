@@ -9,7 +9,6 @@ import android.graphics.RectF
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Analog VU meter with a swinging needle. */
 class VuMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

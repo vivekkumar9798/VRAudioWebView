@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** Spectrum drawn as one smooth curve. */
 class SpectrumLineVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

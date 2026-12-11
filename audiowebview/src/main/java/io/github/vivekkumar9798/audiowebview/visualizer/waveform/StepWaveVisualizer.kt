@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** Waveform as a stair-step line, like a sample-and-hold signal. */
 class StepWaveVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

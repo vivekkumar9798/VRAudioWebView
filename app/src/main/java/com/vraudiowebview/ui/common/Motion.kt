@@ -4,7 +4,6 @@ import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 
-/** Small, shared motion helpers so every screen animates the same way. */
 object Motion {
 
     const val SHORT = 180L

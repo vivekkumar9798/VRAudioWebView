@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** Scrolling heart-monitor line that spikes on every beat. */
 class HeartbeatVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

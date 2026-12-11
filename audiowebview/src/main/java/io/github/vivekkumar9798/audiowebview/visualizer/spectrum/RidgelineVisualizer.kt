@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** Stacked spectrum lines from the recent past, like a mountain range. */
 class RidgelineVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

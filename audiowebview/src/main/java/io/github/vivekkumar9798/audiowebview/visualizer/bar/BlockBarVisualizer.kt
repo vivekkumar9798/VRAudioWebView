@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** LED style spectrum made of stacked blocks. */
 class BlockBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

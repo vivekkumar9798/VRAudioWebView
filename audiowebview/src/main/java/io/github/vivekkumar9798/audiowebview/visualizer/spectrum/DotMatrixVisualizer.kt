@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Grid of dots that light up with the spectrum. */
 class DotMatrixVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

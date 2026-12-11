@@ -9,7 +9,6 @@ import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.Shader
 
-/** Spectrum curve filled with a gradient that fades to the bottom. */
 class SpectrumAreaVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

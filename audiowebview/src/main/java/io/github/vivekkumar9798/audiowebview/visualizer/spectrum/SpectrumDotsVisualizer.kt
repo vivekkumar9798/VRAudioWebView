@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** A floating dot per band with a faint stem. */
 class SpectrumDotsVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

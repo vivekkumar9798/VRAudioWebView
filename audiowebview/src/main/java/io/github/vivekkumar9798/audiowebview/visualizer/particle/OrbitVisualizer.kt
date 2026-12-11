@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Planets orbit the center, each sped up by its band. */
 class OrbitVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

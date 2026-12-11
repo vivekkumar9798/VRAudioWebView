@@ -58,12 +58,6 @@ import io.github.vivekkumar9798.audiowebview.visualizer.creative.SineRibbonVisua
 import io.github.vivekkumar9798.audiowebview.visualizer.creative.TimelineWaveVisualizer
 import io.github.vivekkumar9798.audiowebview.visualizer.creative.TunnelVisualizer
 
-/**
- * Every visualizer in the library, for pickers and galleries.
- * Example: `VisualizerType.CIRCLE_BAR.create(context).setPlayer(sessionId)`.
- *
- * [usesBarCount] tells whether the type reacts to `barCount` / `avw_barCount`.
- */
 enum class VisualizerType(
     val displayName: String,
     val description: String,

@@ -22,7 +22,6 @@ import com.vraudiowebview.ui.detail.DetailActivity
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 import io.github.vivekkumar9798.audiowebview.visualizer.bar.EqualizerVisualizer
 
-/** Home screen: every visualizer as a card with its own play button, filterable by category. */
 class GalleryActivity : AppCompatActivity() {
 
     private val playback = PreviewPlayback(this)

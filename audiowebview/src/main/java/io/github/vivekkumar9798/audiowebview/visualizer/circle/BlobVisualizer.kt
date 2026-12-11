@@ -10,7 +10,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Soft organic blob that wobbles with the music. */
 class BlobVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -9,7 +9,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.abs
 import kotlin.math.ceil
 
-/** Vertical bars mirrored around the horizontal center line. */
 class LineBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

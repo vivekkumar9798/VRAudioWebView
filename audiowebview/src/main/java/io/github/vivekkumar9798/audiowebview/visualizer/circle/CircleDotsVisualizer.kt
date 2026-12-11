@@ -9,7 +9,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Three rings of dots that grow with their bands. */
 class CircleDotsVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -10,7 +10,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Rotating triangle, pentagon and heptagon scaled by bass, mid and treble. */
 class PolygonVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** Three layered filled spectrum shapes for a sense of depth. */
 class MountainVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

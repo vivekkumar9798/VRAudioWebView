@@ -11,7 +11,6 @@ import android.graphics.Rect
 import android.graphics.RectF
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame.Companion.BAND_COUNT
 
-/** Scrolling heat map of the spectrum over time. */
 class SpectrogramVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

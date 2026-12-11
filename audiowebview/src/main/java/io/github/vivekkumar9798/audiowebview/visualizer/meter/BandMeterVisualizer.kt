@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Paint
 import io.github.vivekkumar9798.audiowebview.R
 
-/** Three labeled bars for bass, mid and treble. */
 class BandMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

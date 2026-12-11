@@ -10,7 +10,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Waveform wrapped around a circle. */
 class CircleWaveVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

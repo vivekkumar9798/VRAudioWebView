@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** A few wide equalizer bars on rounded tracks. */
 class EqualizerVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

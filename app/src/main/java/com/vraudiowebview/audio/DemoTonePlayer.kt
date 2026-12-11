@@ -7,10 +7,6 @@ import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
 
-/**
- * Plays a short looping melody generated in code, so the demo needs no audio file
- * and no network. Exposes [audioSessionId] for the visualizers.
- */
 class DemoTonePlayer {
 
     private val bufferSize = AudioTrack.getMinBufferSize(

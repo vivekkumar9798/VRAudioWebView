@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.random.Random
 
-/** Flying through stars, speeding up with the music. */
 class StarfieldVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

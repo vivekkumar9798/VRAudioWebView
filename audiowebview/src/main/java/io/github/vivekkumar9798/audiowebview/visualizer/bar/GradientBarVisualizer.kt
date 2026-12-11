@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.LinearGradient
 import android.graphics.Shader
 
-/** Spectrum bars filled with a vertical gradient. */
 class GradientBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -2,7 +2,6 @@ package com.vraudiowebview.ui.common
 
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 
-/** Color pairs (main, accent) used by the demo screens. */
 object Palettes {
 
     val all: List<Pair<Int, Int>> = listOf(

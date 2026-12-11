@@ -9,7 +9,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Spectrum bars pointing outward around a circle. */
 class CircleBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

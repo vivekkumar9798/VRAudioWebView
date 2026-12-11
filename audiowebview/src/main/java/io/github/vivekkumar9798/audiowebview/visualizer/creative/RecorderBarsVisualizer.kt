@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Chat-app style recording bars scrolling from the right. */
 class RecorderBarsVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

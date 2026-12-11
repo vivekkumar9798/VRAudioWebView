@@ -8,7 +8,6 @@ import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Rotating spiral of dots sized by the spectrum. */
 class SpiralVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

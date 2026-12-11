@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Spectrum as horizontal bars, bass at the top. */
 class HorizontalBarVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

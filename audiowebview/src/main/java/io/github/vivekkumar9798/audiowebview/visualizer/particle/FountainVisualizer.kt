@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.random.Random
 
-/** Particles spray up from the bottom, faster and denser when loud. */
 class FountainVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -8,10 +8,6 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
-/**
- * Everything a visualizer can draw from, updated from the audiofx Visualizer captures
- * and smoothed once per drawn frame.
- */
 class AudioFrame internal constructor() {
 
     /** Time-domain samples in -1..1. Empty until the first capture. */

@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.R
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Continuous waveform line. */
 class LineVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

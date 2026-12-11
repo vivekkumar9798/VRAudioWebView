@@ -9,7 +9,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** A burst of sparks explodes on every beat. */
 class FireworkVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -7,10 +7,6 @@ import com.vraudiowebview.R
 import com.vraudiowebview.audio.DemoTonePlayer
 import io.github.vivekkumar9798.audiowebview.util.VisualizerPermission
 
-/**
- * Demo music plus the microphone permission the Visualizer needs.
- * Create it as a property of the activity so the permission launcher registers in time.
- */
 class PreviewPlayback(private val activity: ComponentActivity) {
 
     private var player: DemoTonePlayer? = null

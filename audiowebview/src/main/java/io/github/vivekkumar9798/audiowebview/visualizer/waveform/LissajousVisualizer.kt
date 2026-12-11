@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import android.graphics.Path
 
-/** X-Y plot of the waveform against a delayed copy of itself. */
 class LissajousVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

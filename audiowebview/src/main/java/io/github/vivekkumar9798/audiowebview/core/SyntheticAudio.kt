@@ -4,10 +4,6 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
-/**
- * Fake waveform and FFT captures in the same byte format as android.media.audiofx.Visualizer,
- * so a visualizer can show what it looks like without real audio or permissions.
- */
 internal class SyntheticAudio {
 
     val waveform = ByteArray(SIZE)

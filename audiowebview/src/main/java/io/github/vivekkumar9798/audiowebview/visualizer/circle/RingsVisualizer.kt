@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Concentric rings, each driven by its own frequency range. */
 class RingsVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

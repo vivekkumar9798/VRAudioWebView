@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Vertical level bar with a peak marker that holds, then falls. */
 class PeakHoldMeterVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

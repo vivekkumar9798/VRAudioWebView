@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 
-/** Squares zoom toward you like a tunnel, faster when loud. */
 class TunnelVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

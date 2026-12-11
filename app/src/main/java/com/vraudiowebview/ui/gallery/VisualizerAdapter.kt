@@ -18,10 +18,6 @@ import com.vraudiowebview.ui.common.addFilling
 import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.catalog.VisualizerType
 
-/**
- * Grid of visualizer cards. Idle cards show a dimmed preview; only the card in
- * [playing] listens to the real audio, so one plays at a time.
- */
 class VisualizerAdapter(
     private val onPlayClick: (VisualizerType) -> Unit,
     private val onOpen: (VisualizerType, View) -> Unit,

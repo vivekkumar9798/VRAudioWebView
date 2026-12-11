@@ -7,7 +7,6 @@ import io.github.vivekkumar9798.audiowebview.base.BaseVisualizer
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import kotlin.math.abs
 
-/** Waveform drawn as dots that grow with loudness. */
 class DotWaveVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

@@ -10,7 +10,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Closed polar shape whose radius follows the spectrum. */
 class RadialSpectrumVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

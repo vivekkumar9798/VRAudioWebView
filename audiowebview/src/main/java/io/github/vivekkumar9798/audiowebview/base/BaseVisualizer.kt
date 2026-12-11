@@ -17,13 +17,6 @@ import io.github.vivekkumar9798.audiowebview.core.SharedVisualizer
 import io.github.vivekkumar9798.audiowebview.core.SyntheticAudio
 import kotlin.math.min
 
-/**
- * Common logic for every visualizer: attaches to an audio session, keeps an [AudioFrame]
- * up to date and hands it to [onDrawFrame].
- *
- * Call from the main thread. The caller must hold the RECORD_AUDIO runtime permission
- * before calling [setPlayer].
- */
 abstract class BaseVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -139,12 +132,10 @@ abstract class BaseVisualizer @JvmOverloads constructor(
     private var beatListener: OnBeatListener? = null
     private var levelListener: OnLevelChangeListener? = null
 
-    /** Called on every detected beat. */
     fun interface OnBeatListener {
         fun onBeat(visualizer: BaseVisualizer)
     }
 
-    /** Called once per drawn frame with the smoothed loudness, 0..1. */
     fun interface OnLevelChangeListener {
         fun onLevelChanged(visualizer: BaseVisualizer, level: Float)
     }

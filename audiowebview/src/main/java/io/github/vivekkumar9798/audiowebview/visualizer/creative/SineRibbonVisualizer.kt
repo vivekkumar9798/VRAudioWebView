@@ -9,7 +9,6 @@ import android.graphics.Path
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Several soft sine ribbons that swell with loudness. */
 class SineRibbonVisualizer @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

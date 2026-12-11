@@ -2,13 +2,6 @@ package io.github.vivekkumar9798.audiowebview.core
 
 import android.media.audiofx.Visualizer
 
-/**
- * Android lets only one Visualizer per audio session keep control: creating a second one
- * silences the first. So every view watching the same session shares one Visualizer here,
- * and it is released when the last view lets go.
- *
- * Call from the main thread only.
- */
 internal object SharedVisualizer {
 
     interface Listener {

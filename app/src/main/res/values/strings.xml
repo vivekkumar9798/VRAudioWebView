@@ -33,5 +33,12 @@
     <string name="detail_hint_live">Live</string>
     <string name="palette_item">Palette %1$d</string>
 
-    <string name="permission_needed">Microphone permission is needed to read the audio for the visualizer.</string>
+    <string name="permission_needed">Without audio access the visualizers can only show previews.</string>
+    <string name="permission_rationale">Visualizers need audio access to react to music. Android calls this the microphone permission; nothing is recorded.</string>
+    <string name="permission_blocked">Audio access is turned off. Turn on Microphone in Settings to see live visualizers.</string>
+    <string name="permission_granted">Audio access allowed. Press play again.</string>
+    <string name="audio_unavailable">Could not start the demo music on this device.</string>
+    <string name="visualizer_unavailable">This device would not share its audio with the visualizer. Showing the preview instead.</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_settings">Settings</string>
 </resources>

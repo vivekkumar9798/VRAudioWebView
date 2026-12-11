@@ -98,14 +98,18 @@ class GalleryActivity : AppCompatActivity() {
             stopPlayback()
         } else {
             playback.play { session ->
+                if (!nowPlayingEq.setPlayer(session)) {
+                    stopPlayback()
+                    return@play false
+                }
                 adapter.setPlaying(type, session)
-                showNowPlaying(type, session)
+                showNowPlaying(type)
+                true
             }
         }
     }
 
-    private fun showNowPlaying(type: VisualizerType, session: Int) {
-        nowPlayingEq.setPlayer(session)
+    private fun showNowPlaying(type: VisualizerType) {
         if (nowPlaying.visibility == View.VISIBLE) {
             Motion.crossfade(nowPlayingName) { nowPlayingName.text = type.displayName }
         } else {

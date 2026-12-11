@@ -15,6 +15,7 @@ import io.github.vivekkumar9798.audiowebview.R
 import io.github.vivekkumar9798.audiowebview.core.AudioFrame
 import io.github.vivekkumar9798.audiowebview.core.SharedVisualizer
 import io.github.vivekkumar9798.audiowebview.core.SyntheticAudio
+import io.github.vivekkumar9798.audiowebview.util.VisualizerPermission
 import kotlin.math.min
 
 abstract class BaseVisualizer @JvmOverloads constructor(
@@ -237,6 +238,10 @@ abstract class BaseVisualizer @JvmOverloads constructor(
 
     private fun attachInternal(): Boolean {
         val session = requestedSession ?: return false
+        if (!VisualizerPermission.isGranted(context)) {
+            Log.w(TAG, "RECORD_AUDIO is not granted, cannot listen to session $session")
+            return false
+        }
         return try {
             visualizer = SharedVisualizer.attach(session, listener)
             attachedSession = session

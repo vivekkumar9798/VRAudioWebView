@@ -168,10 +168,14 @@ class DetailActivity : AppCompatActivity() {
         updateSwatchSelection()
     }
 
-    private fun onPlaying(session: Int) {
+    private fun onPlaying(session: Int): Boolean {
+        if (visualizer?.setPlayer(session) != true) {
+            visualizer?.startPreview(Float.MAX_VALUE)
+            return false
+        }
         sessionId = session
-        visualizer?.setPlayer(session)
         updateStatus(animate = true)
+        return true
     }
 
     private fun pause() {

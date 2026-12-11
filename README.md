@@ -166,6 +166,9 @@ if (VisualizerPermission.isGranted(this)) {
 binding.visualizer.release()
 ```
 
+`setPlayer` returns `false` when `RECORD_AUDIO` is missing or the device will not share the
+audio session. Fall back to `startPreview()` so the view never stays blank.
+
 That's it. 🎉
 
 ## 🎧 Controls
@@ -198,6 +201,36 @@ val bars = RecorderBarsVisualizer(context).apply {
 }
 bars.setPlayer(mediaPlayer.audioSessionId)
 ```
+
+</details>
+
+<details>
+<summary><b>🔐 Ask for permission, including "Don't allow" twice</b></summary>
+
+```kotlin
+private val askAudio = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    when {
+        granted -> startLive()
+        shouldShowRequestPermissionRationale(VisualizerPermission.PERMISSION) ->
+            toast("Live visualizers need audio access")
+        else -> openAppSettings() // blocked: Android will not show the dialog again
+    }
+}
+
+fun play() {
+    if (VisualizerPermission.isGranted(this)) startLive()
+    else askAudio.launch(VisualizerPermission.PERMISSION)
+}
+
+fun startLive() {
+    player.start()
+    if (!binding.visualizer.setPlayer(player.audioSessionId)) {
+        binding.visualizer.startPreview()
+    }
+}
+```
+
+The sample app's `PreviewPlayback` does all of this, with a short explanation before asking again.
 
 </details>
 

@@ -25,8 +25,12 @@ internal object SharedVisualizer {
         entry.listeners -= listener
         if (entry.listeners.isEmpty()) {
             sessions.remove(audioSessionId)
-            entry.visualizer.enabled = false
-            entry.visualizer.release()
+            try {
+                entry.visualizer.enabled = false
+            } catch (_: RuntimeException) {
+            } finally {
+                entry.visualizer.release()
+            }
         }
     }
 

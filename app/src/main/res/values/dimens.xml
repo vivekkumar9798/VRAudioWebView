@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="swatch_size">40dp</dimen>
+    <dimen name="swatch_ring">3dp</dimen>
+    <dimen name="now_playing_gap">12dp</dimen>
+    <dimen name="slide_distance">48dp</dimen>
+</resources>

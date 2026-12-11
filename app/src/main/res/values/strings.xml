@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">VRAudioWebView</string>
+
+    <!-- Gallery -->
+    <string name="gallery_title">Audio Visualizers</string>
+    <string name="gallery_subtitle">%1$d styles. Press play on a card to see it react to music. Tap a card for details.</string>
+    <string name="filter_all">All</string>
+    <string name="item_title">%1$d. %2$s</string>
+    <string name="badge_preview">Preview</string>
+    <string name="badge_live">Live</string>
+    <string name="now_playing">Now playing</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_play_item">Play %1$s</string>
+    <string name="action_pause_item">Pause %1$s</string>
+
+    <!-- Detail -->
+    <string name="action_back">Back</string>
+    <string name="action_previous">Previous visualizer</string>
+    <string name="action_next">Next visualizer</string>
+    <string name="detail_subtitle">%1$s  |  %2$d of %3$d</string>
+    <string name="section_colors">Colors</string>
+    <string name="section_speed">Animation speed</string>
+    <string name="speed_value">%1$.2fx</string>
+    <string name="section_sensitivity">Sensitivity</string>
+    <string name="section_smoothing">Smoothing</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="switch_mirror">Mirror left and right</string>
+    <string name="switch_flip">Flip upside down</string>
+    <string name="switch_freeze">Freeze frame</string>
+    <string name="section_bars">Bars</string>
+    <string name="bars_auto">Auto</string>
+    <string name="detail_hint_preview">Preview. Press Play for live music</string>
+    <string name="detail_hint_live">Live</string>
+    <string name="palette_item">Palette %1$d</string>
+
+    <string name="permission_needed">Microphone permission is needed to read the audio for the visualizer.</string>
+</resources>

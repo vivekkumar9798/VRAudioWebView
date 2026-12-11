@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="BaseVisualizer">
+        <!-- Main color. -->
+        <attr name="avw_color" format="color" />
+        <!-- Second color for gradients and accents. Defaults to avw_color. -->
+        <attr name="avw_secondaryColor" format="color" />
+        <!-- Number of bars, dots or points, 4..256. 0 keeps the visualizer's default. -->
+        <attr name="avw_barCount" format="integer" />
+        <!-- Stroke width for line based visualizers. Default 2dp. -->
+        <attr name="avw_lineWidth" format="dimension" />
+        <!-- Animation speed multiplier, 0.1..5. Default 1. -->
+        <attr name="avw_speed" format="float" />
+        <!-- Input gain, 0.1..5. Default 1. -->
+        <attr name="avw_sensitivity" format="float" />
+        <!-- 0 = snappy, 1 = very smooth. Default 0.5. -->
+        <attr name="avw_smoothing" format="float" />
+        <!-- Draw left-right mirrored. -->
+        <attr name="avw_mirrored" format="boolean" />
+        <!-- Draw upside down. -->
+        <attr name="avw_flipped" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="LineBarVisualizer">
+        <!-- Number of bars, 10..256. Default 50. -->
+        <attr name="avw_density" format="float" />
+    </declare-styleable>
+
+    <declare-styleable name="LineVisualizer">
+        <!-- Line thickness, 1..10. Default 1. -->
+        <attr name="avw_strokeWidth" format="integer" />
+    </declare-styleable>
+</resources>

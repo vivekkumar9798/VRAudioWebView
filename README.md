@@ -9,6 +9,37 @@
 Bars, waveforms, spectrums, circles, meters, particles and more, all driven by one
 shared audio session, with speed, sensitivity, smoothing and preview controls.
 
+## Demo
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/demo/gallery.gif" width="200"/><br/><sub><b>One play button per card</b></sub></td>
+    <td align="center"><img src="docs/demo/categories.gif" width="200"/><br/><sub><b>Filter by category</b></sub></td>
+    <td align="center"><img src="docs/demo/detail.gif" width="200"/><br/><sub><b>Detail and next/previous</b></sub></td>
+    <td align="center"><img src="docs/demo/controls.gif" width="200"/><br/><sub><b>Speed, sensitivity, mirror</b></sub></td>
+  </tr>
+</table>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/gallery.png" width="180"/><br/><sub><b>Waveform</b></sub></td>
+    <td align="center"><img src="docs/screenshots/bars.png" width="180"/><br/><sub><b>Bars</b></sub></td>
+    <td align="center"><img src="docs/screenshots/circle.png" width="180"/><br/><sub><b>Circle</b></sub></td>
+    <td align="center"><img src="docs/screenshots/meter.png" width="180"/><br/><sub><b>Meter</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/particle.png" width="180"/><br/><sub><b>Particle</b></sub></td>
+    <td align="center"><img src="docs/screenshots/creative.png" width="180"/><br/><sub><b>Creative</b></sub></td>
+    <td align="center"><img src="docs/screenshots/detail.png" width="180"/><br/><sub><b>Detail screen</b></sub></td>
+    <td></td>
+  </tr>
+</table>
+
+Idle cards show a dimmed preview made from generated audio; the card you play reacts
+to the real music and is marked Live.
+
 ## Installation
 
 **Step 1.** Add JitPack to your repositories in `settings.gradle.kts`:

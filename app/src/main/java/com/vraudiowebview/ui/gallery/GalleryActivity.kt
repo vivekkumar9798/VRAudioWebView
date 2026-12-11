@@ -2,6 +2,7 @@ package com.vraudiowebview.ui.gallery
 
 import android.os.Bundle
 import android.view.View
+import android.widget.HorizontalScrollView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -77,13 +78,22 @@ class GalleryActivity : AppCompatActivity() {
             if (category == null) chip.isChecked = true
         }
         group.setOnCheckedStateChangeListener { g, ids ->
-            val category = ids.firstOrNull()?.let { g.findViewById<Chip>(it).tag as VisualizerType.Category? }
+            val chip = ids.firstOrNull()?.let { g.findViewById<Chip>(it) }
+            chip?.let { scrollChipIntoView(it) }
+            val category = chip?.tag as VisualizerType.Category?
             val filtered = VisualizerType.entries.filter { category == null || it.category == category }
             if (adapter.playing !in filtered) stopPlayback()
             adapter.submit(filtered)
             list.scrollToPosition(0)
             list.scheduleLayoutAnimation()
         }
+    }
+
+    /** Centers the selected chip so it is never cut off at the screen edge. */
+    private fun scrollChipIntoView(chip: Chip) {
+        val scroller = findViewById<HorizontalScrollView>(R.id.chipScroll)
+        val target = chip.left + chip.width / 2 - scroller.width / 2
+        scroller.smoothScrollTo(target.coerceAtLeast(0), 0)
     }
 
     private fun togglePlay(type: VisualizerType) {
